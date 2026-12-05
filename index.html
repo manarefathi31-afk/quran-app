@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>القرآن الكريم</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- شاشة المقدمة (5 ثوانٍ أو دخول فوري بالضغط) -->
+  <div id="introScreen" class="intro-screen">
+    <img id="introImg" src="pages/intro.png" alt="مقدمة تطبيق القرآن الكريم" />
+    <div id="introFallback" class="intro-fallback" hidden>
+      <h1>القرآن الكريم</h1>
+      <p>تطوير: هتشان سهيل</p>
+      <small>اضغط في أي مكان للدخول</small>
+    </div>
+    <span class="intro-hint">اضغط للدخول مباشرة</span>
+  </div>
+
+  <!-- عارض صفحات المصحف -->
+  <main id="readerView" class="reader-view" hidden>
+    <div id="pageStage" class="page-stage">
+      <img id="mushafImg" src="pages/1.png" alt="صفحة المصحف" draggable="false" />
+      <div id="pageFallback" class="page-fallback" hidden>
+        <p id="fallbackText"></p>
+      </div>
+    </div>
+
+    <!-- الشريط العلوي والتبويبات السفلية (تظهر وتختفي بنقرة واحدة) -->
+    <div id="hud" class="hud" hidden>
+      <header class="top-bar">
+        <span id="topJuz">الجزء الأول</span>
+        <span id="topPage">1</span>
+        <span id="topSurah">سورة الفاتحة</span>
+      </header>
+
+      <button type="button" id="topBookBtn" class="top-book-btn" title="الفهرس" aria-label="الفهرس">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z"/>
+          <path d="M5 7h4M5 10h4M5 13h4M15 7h4M15 10h4M15 13h4"/>
+        </svg>
+      </button>
+
+      <nav class="bottom-menu">
+        <div class="menu-row row-4">
+          <button type="button" id="btnSearch" class="menu-btn">
+            <span class="ico">🔍</span><span>بحث</span>
+          </button>
+          <button type="button" id="btnSaveMark" class="menu-btn">
+            <span class="ico">🔖</span><span>حفظ علامة</span>
+          </button>
+          <button type="button" id="btnGoMark" class="menu-btn">
+            <span class="ico">📌</span><span>انتقال إلى العلامة</span>
+          </button>
+          <button type="button" id="btnNight" class="menu-btn">
+            <span class="ico">☀️</span><span>الوضع الليلي</span>
+          </button>
+        </div>
+
+        <div class="menu-row row-3">
+          <button type="button" id="btnIndex" class="menu-btn">
+            <span class="ico">☰</span><span>الفهرس</span>
+          </button>
+          <button type="button" id="btnJuz" class="menu-btn">
+            <span class="ico">◔</span><span>الأجزاء</span>
+          </button>
+          <button type="button" id="btnPages" class="menu-btn">
+            <span class="ico">📄</span><span>الصفحات</span>
+          </button>
+        </div>
+
+        <div class="menu-row row-2">
+          <button type="button" id="btnShare" class="menu-btn">
+            <span class="ico">🔗</span><span>مشاركة التطبيق</span>
+          </button>
+          <button type="button" id="btnDua" class="menu-btn">
+            <span class="ico">🤲</span><span>دعاء ختم القرآن</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <!-- شاشة البحث -->
+  <section id="searchScreen" class="sub-screen cream-screen" hidden>
+    <div class="black-header search-header">
+      <input type="search" id="verseSearchInput" class="header-search-input" placeholder="أدخل كلمة البحث" />
+      <button type="button" class="back-btn" data-close="searchScreen" aria-label="رجوع">↩</button>
+    </div>
+    <div id="searchResults" class="search-results">
+      <div class="empty-state">
+        <div class="big-search-ico">🔍</div>
+        <h2>لا يوجد نتائج حالية</h2>
+        <p>يمكنك البحث عن أي كلمة في القرآن الكريم</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة الفهرس -->
+  <section id="indexScreen" class="sub-screen cream-screen" hidden>
+    <div class="black-header search-header">
+      <input type="search" id="surahSearchInput" class="header-search-input" placeholder="ابحث باسم السورة..." />
+      <button type="button" class="back-btn" data-close="indexScreen" aria-label="رجوع">↩</button>
+    </div>
+    <div id="surahList" class="surah-list"></div>
+  </section>
+
+  <!-- شاشة الأجزاء -->
+  <section id="juzScreen" class="sub-screen cream-screen" hidden>
+    <div class="black-header title-header">
+      <span>فهرس الأجزاء (30 جزءاً)</span>
+      <button type="button" class="back-btn" data-close="juzScreen" aria-label="رجوع">↩</button>
+    </div>
+    <div id="juzList" class="simple-list"></div>
+  </section>
+
+  <!-- شاشة الصفحات -->
+  <section id="pagesScreen" class="sub-screen cream-screen" hidden>
+    <div class="black-header title-header">
+      <span>الانتقال إلى صفحة</span>
+      <button type="button" class="back-btn" data-close="pagesScreen" aria-label="رجوع">↩</button>
+    </div>
+    <div class="page-jump-box">
+      <input type="number" id="pageInput" min="1" max="604" placeholder="رقم الصفحة (1 - 604)" />
+      <button type="button" id="pageJumpBtn">انتقال</button>
+    </div>
+    <div id="pagesGrid" class="pages-grid"></div>
+  </section>
+
+  <!-- شاشة دعاء ختم القرآن -->
+  <section id="duaScreen" class="sub-screen dark-screen" hidden>
+    <div class="black-header title-header">
+      <span>دعاء ختم القرآن</span>
+      <button type="button" class="back-btn" data-close="duaScreen" aria-label="رجوع">↩</button>
+    </div>
+    <div class="dua-body">
+      <img id="duaImg" src="pages/dua.png" alt="دعاء ختم القرآن" />
+      <div id="duaFallback" class="page-fallback" hidden>
+        <p>ضع صورة دعاء ختم القرآن في: pages/dua.png</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
